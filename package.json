@@ -1,6 +1,6 @@
 {
   "name": "german-cover-letter-skill",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "AI agent skill for writing non-repetitive, single-page DIN 5008 German cover letters (Anschreiben) with automatic resume link extraction and verified A4 PDF export.",
   "keywords": [
     "skills",
