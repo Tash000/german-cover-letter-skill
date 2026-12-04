@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Cover Letter - {{CANDIDATE_NAME}} - {{ORG}} ({{REF}})</title>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 10.2pt;
+      line-height: 1.55;
+      color: #1f2937;
+      background-color: #ffffff;
+      -webkit-font-smoothing: antialiased;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .page {
+      width: 210mm;
+      height: 297mm;
+      padding: 18mm 22mm 16mm 22mm;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: white;
+    }
+
+    /* Sender Header */
+    .sender-block {
+      border-bottom: 1.5pt solid #0e7490;
+      padding-bottom: 8px;
+      margin-bottom: 14px;
+    }
+    .sender-name {
+      font-size: 16.5pt;
+      font-weight: 700;
+      color: #0f172a;
+      letter-spacing: -0.2px;
+      text-transform: uppercase;
+    }
+    .sender-tagline {
+      font-size: 9.5pt;
+      font-weight: 600;
+      color: #0e7490;
+      margin-top: 2px;
+      margin-bottom: 5px;
+    }
+    .sender-contact {
+      font-size: 8.4pt;
+      color: #475569;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 8px;
+      line-height: 1.35;
+    }
+    .sender-contact a {
+      color: #0e7490;
+      text-decoration: none;
+    }
+    .sep {
+      color: #cbd5e1;
+    }
+
+    /* Recipient & Date */
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 15px;
+      gap: 16px;
+    }
+    .recipient-block {
+      font-size: 9.4pt;
+      line-height: 1.4;
+      color: #334155;
+    }
+    .recipient-name {
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .date-block {
+      text-align: right;
+      font-size: 9.4pt;
+      color: #475569;
+      white-space: nowrap;
+      padding-top: 1px;
+    }
+
+    /* Subject */
+    .subject-box {
+      margin-bottom: 14px;
+    }
+    .subject-title {
+      font-size: 10.4pt;
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1.35;
+    }
+
+    /* Salutation */
+    .salutation {
+      font-size: 9.8pt;
+      font-weight: 600;
+      color: #0f172a;
+      margin-bottom: 10px;
+    }
+
+    /* Body Text */
+    .letter-body {
+      font-size: 9.65pt;
+      line-height: 1.48;
+      color: #1f2937;
+      text-align: justify;
+    }
+    .letter-body p {
+      margin-bottom: 11px;
+    }
+    .letter-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Closing */
+    .closing-section {
+      margin-top: 14px;
+    }
+    .sign-off {
+      margin-bottom: 14px;
+      font-size: 9.8pt;
+      color: #1f2937;
+      line-height: 1.4;
+    }
+    .signature-name {
+      font-weight: 700;
+      color: #0f172a;
+      font-size: 10.3pt;
+    }
+    .enclosures-line {
+      border-top: 1px solid #e2e8f0;
+      padding-top: 7px;
+      font-size: 8.3pt;
+      color: #64748b;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .enclosures-title {
+      font-weight: 700;
+      color: #475569;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div>
+      <!-- SENDER HEADER -->
+      <header class="sender-block">
+        <h1 class="sender-name">{{CANDIDATE_NAME}}</h1>
+        <div class="sender-tagline">{{CANDIDATE_TAGLINE}}</div>
+        <div class="sender-contact">
+          <span>{{CANDIDATE_CITY}}, {{CANDIDATE_COUNTRY}}</span>
+          <span class="sep">|</span>
+          <span>{{PHONE}}</span>
+          <span class="sep">|</span>
+          <span><a href="mailto:{{EMAIL}}">{{EMAIL}}</a></span>
+          <span class="sep">|</span>
+          <span><a href="{{LINKEDIN_URL}}">{{LINKEDIN_LABEL}}</a></span>
+          <span class="sep">|</span>
+          <span><a href="{{GITHUB_URL}}">{{GITHUB_LABEL}}</a></span>
+          <span class="sep">|</span>
+          <span>ORCID: {{ORCID}}</span>
+        </div>
+      </header>
+
+      <!-- RECIPIENT & DATE -->
+      <div class="meta-row">
+        <div class="recipient-block">
+          <div class="recipient-name">{{RECIPIENT_NAME}}</div>
+          <div>{{DEPARTMENT}}</div>
+          <div>{{ORGANIZATION}}</div>
+          <div>{{ADDRESS}}</div>
+        </div>
+        <div class="date-block">
+          <strong>{{CANDIDATE_CITY}}, {{DD.MM.YYYY}}</strong>
+        </div>
+      </div>
+
+      <!-- SUBJECT -->
+      <div class="subject-box">
+        <div class="subject-title">Application for {{JOB_TITLE}} <span style="white-space: nowrap;">({{REF}})</span></div>
+      </div>
+
+      <!-- SALUTATION -->
+      <div class="salutation">Dear {{SALUTATION_NAME}},</div>
+
+      <!-- LETTER BODY -->
+      <div class="letter-body">
+        <p>{{PARAGRAPH_1}}</p>
+        <p>{{PARAGRAPH_2}}</p>
+        <p>{{PARAGRAPH_3}}</p>
+        <p>{{PARAGRAPH_4}}</p>
+        <p>Thank you for your time and consideration. I would welcome the opportunity to discuss how I can contribute to your team.</p>
+      </div>
+    </div>
+
+    <!-- CLOSING & ENCLOSURES -->
+    <div class="closing-section">
+      <div class="sign-off">
+        Kind regards,<br><br>
+        <span class="signature-name">{{CANDIDATE_NAME}}</span>
+      </div>
+      <div class="enclosures-line">
+        <span class="enclosures-title">Attachments (Anlagen):</span>
+        <span>Curriculum Vitae</span>
+        <span class="sep">·</span>
+        <span>Academic Transcripts &amp; Degree Certificates</span>
+        <span class="sep">·</span>
+        <span>Publication List &amp; Code Repositories</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
