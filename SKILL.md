@@ -96,7 +96,15 @@ paragraphs):
 9. **Closing & Attachments (*Anlagen*):** `Kind regards,` + `{{CANDIDATE_NAME}}` +
    one-line `ATTACHMENTS (ANLAGEN): Curriculum Vitae · Academic Transcripts & Degree Certificates · Publication List & Code Repositories` (tailor to what the candidate actually attaches).
 
-## 5. Generating and Verifying the PDF
+## 5. Draft Review & User Confirmation (Before PDF Export)
+
+**MANDATORY GATE:** Do **not** generate the HTML or export the PDF immediately after drafting.
+
+1. Present the complete cover letter draft in plain text / markdown to the user first (including Recipient block, Date, Subject, Salutation, all body paragraphs, Closing, and Attachments line).
+2. Ask the user to review the text and confirm it (or request edits).
+3. Only after the user explicitly confirms the draft (or gives the go-ahead after revisions), proceed to Section 6 to generate the HTML and export the PDF.
+
+## 6. Generating and Verifying the PDF
 
 1. Read [the A4 HTML template](./resources/template.html) and populate all
    placeholders (`{{CANDIDATE_NAME}}`, `{{CANDIDATE_EMAIL}}`,
