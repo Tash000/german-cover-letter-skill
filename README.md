@@ -13,7 +13,7 @@ Most AI-generated cover letters fail in Germany because they:
 This skill enforces:
 - **The Golden Test:** If a paragraph just repeats facts already on the CV, rewrite it.
 - **DIN 5008 & Research Institute Standards:** Exact reference/vacancy ID, institute/department, named contact, `DD.MM.YYYY` date, transparent relocation/visa/availability note, and *Attachments (Anlagen)*.
-- **Strict Single-Page A4 PDF Export:** Uses a clean HTML/CSS A4 template rendered via headless Chrome and verified for `Pages: 1`.
+- **Strict Single-Page A4 PDF Export:** Uses a clean HTML/CSS A4 template rendered via headless Chrome and verified for `Pages: 1`. 
 
 ## Installation
 
