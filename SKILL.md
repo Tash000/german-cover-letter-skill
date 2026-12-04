@@ -3,17 +3,40 @@ name: german-cover-letter
 description: >-
   Write and export tailored, single-page German cover letters (Anschreiben) for
   engineering, robotics, AI, and research positions (including DLR, Fraunhofer,
-  universities, and German industry). Use this skill whenever the user asks for
-  a cover letter, Anschreiben, or motivation letter for a German/EU role or
-  provides a job description (JD) to apply with.
+  universities, and German industry). Automatically extracts candidate details,
+  contact info, and shared website/portfolio/profile links from the user's
+  resume, applies DIN 5008 standards without repeating the CV, and exports a
+  verified single-page A4 PDF.
 ---
 
 # German Cover Letter (Anschreiben) Workflow
 
-This skill encodes the writing principles, anti-patterns, and PDF generation
-pipeline for German engineering and research applications.
+This skill encodes the writing principles, anti-patterns, resume-extraction
+rules, and PDF generation pipeline for German engineering and research
+applications.
 
-## 1. Core Philosophy: Cover Letter vs. CV
+## 1. Extract Candidate Details & Shared Links from the Resume
+
+Before writing, inspect the candidate's resume/CV (provided by the user or
+located in the workspace) and extract only verified values for these
+placeholders:
+
+- `{{CANDIDATE_NAME}}` — Full name.
+- `{{CANDIDATE_TAGLINE}}` — Short role/degree summary (e.g., `Robotics & AI Engineer · M.Sc.`).
+- `{{CANDIDATE_CITY}}`, `{{CANDIDATE_COUNTRY}}` — Current city and country.
+- `{{CANDIDATE_PHONE}}` — Phone number with country code.
+- `{{CANDIDATE_EMAIL}}` — Professional email address.
+- `{{CANDIDATE_SHARED_LINKS}}` — All shared links and website URLs found on the
+  resume (such as personal website/portfolio, GitHub, LinkedIn, ORCID, Google
+  Scholar, or live project links).
+  - **Rule:** Include every relevant shared/website link present on the resume,
+    and **omit** any link slot that is not present on the resume or provided by
+    the user. Never invent URLs or leave empty `ORCID:` / `GitHub:` labels.
+- `{{OUTPUT_DIR}}` — Target directory for saving the generated `.html` and
+  `.pdf` files (use the user-specified directory if given, otherwise default to
+  `./cover_letters/`).
+
+## 2. Core Philosophy: Cover Letter vs. CV
 
 The CV (*Lebenslauf*) is already attached and lists **what** the candidate did
 (degrees, grades, job timelines, tool lists, and publications). The cover letter
@@ -30,7 +53,7 @@ exists to answer what the CV **cannot**:
 **The Golden Test:** If you can delete a paragraph in the cover letter, look at
 the CV, and find the exact same facts, rewrite that paragraph.
 
-## 2. Hard Rules (What NOT to Do)
+## 3. Hard Rules (What NOT to Do)
 
 - **NO em-dashes (`—`) anywhere.** Also avoid en-dashes (`–`) in prose; use
   standard hyphens (`-`), commas, colons, or parentheses.
@@ -44,14 +67,15 @@ the CV, and find the exact same facts, rewrite that paragraph.
   learner"*, or overly casual buzzwords. Keep the tone factual and direct.
 - **NO personal metadata.** Never include a photo, age, or marital status.
 
-## 3. Structure & DIN 5008 / German Standards
+## 4. Structure & DIN 5008 / German Standards
 
 Keep the letter strictly **one A4 page** (~300-380 words of body text, 4-5 short
 paragraphs):
 
 1. **Sender Header:** `{{CANDIDATE_NAME}}`, `{{CANDIDATE_TAGLINE}}`,
-   `{{CANDIDATE_CITY}}, {{CANDIDATE_COUNTRY}}`, `{{PHONE}}`, `{{EMAIL}}`,
-   `{{LINKEDIN}}`, `{{GITHUB}}`, `{{ORCID}}`.
+   `{{CANDIDATE_CITY}}, {{CANDIDATE_COUNTRY}}`, `{{CANDIDATE_PHONE}}`,
+   `{{CANDIDATE_EMAIL}}`, and `{{CANDIDATE_SHARED_LINKS}}` (website, portfolio,
+   GitHub, LinkedIn, ORCID, etc., extracted from the resume).
 2. **Recipient & Date Block:** Organization, Institute/Department, named contact
    person (look up exact street address via web search if missing from JD), and
    `{{CANDIDATE_CITY}}, {{DD.MM.YYYY}}` on the right.
@@ -70,16 +94,17 @@ paragraphs):
    - Visa / EU Blue Card / Chancenkarte status and availability window.
    - Language levels (e.g., English and German proficiency).
 9. **Closing & Attachments (*Anlagen*):** `Kind regards,` + `{{CANDIDATE_NAME}}` +
-   one-line `ATTACHMENTS (ANLAGEN): Curriculum Vitae · Academic Transcripts & Degree Certificates · Publication List & Code Repositories`.
+   one-line `ATTACHMENTS (ANLAGEN): Curriculum Vitae · Academic Transcripts & Degree Certificates · Publication List & Code Repositories` (tailor to what the candidate actually attaches).
 
-## 4. Generating and Verifying the PDF
+## 5. Generating and Verifying the PDF
 
 1. Read [the A4 HTML template](./resources/template.html) and populate all
-   placeholders with the candidate's details and tailored letter content.
-2. Save the HTML and PDF in `{{OUTPUT_DIR}}` (defaulting to `./cover_letters/`
-   or the user-specified directory) using clean naming:
+   placeholders (`{{CANDIDATE_NAME}}`, `{{CANDIDATE_EMAIL}}`,
+   `{{CANDIDATE_LINKS_HTML}}`, `{{OUTPUT_DIR}}`, etc.).
+2. Save the HTML and PDF inside `{{OUTPUT_DIR}}` using clean naming:
    `Cover_Letter_<Org>_<ID>_<Candidate_Name>.html` and `.pdf`.
-3. Export to PDF with headless Chrome:
+3. Export to PDF with headless Chrome (adjust the Chrome binary path for the
+   host OS: Windows, macOS, or Linux):
    ```powershell
    & "C:\Program Files\Google\Chrome\Application\chrome.exe" --headless=new --disable-gpu --no-pdf-header-footer --print-to-pdf="<pdf_path>" "<html_path>"
    ```

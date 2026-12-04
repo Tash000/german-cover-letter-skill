@@ -171,15 +171,18 @@
         <div class="sender-contact">
           <span>{{CANDIDATE_CITY}}, {{CANDIDATE_COUNTRY}}</span>
           <span class="sep">|</span>
-          <span>{{PHONE}}</span>
+          <span>{{CANDIDATE_PHONE}}</span>
           <span class="sep">|</span>
-          <span><a href="mailto:{{EMAIL}}">{{EMAIL}}</a></span>
+          <span><a href="mailto:{{CANDIDATE_EMAIL}}">{{CANDIDATE_EMAIL}}</a></span>
+          <!-- Render only shared/website links extracted from the candidate's resume, e.g.:
+          <span class="sep">|</span>
+          <span><a href="{{WEBSITE_URL}}">{{WEBSITE_LABEL}}</a></span>
           <span class="sep">|</span>
           <span><a href="{{LINKEDIN_URL}}">{{LINKEDIN_LABEL}}</a></span>
           <span class="sep">|</span>
           <span><a href="{{GITHUB_URL}}">{{GITHUB_LABEL}}</a></span>
-          <span class="sep">|</span>
-          <span>ORCID: {{ORCID}}</span>
+          -->
+          {{CANDIDATE_LINKS_HTML}}
         </div>
       </header>
 

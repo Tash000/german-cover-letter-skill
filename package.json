@@ -1,0 +1,46 @@
+{
+  "name": "german-cover-letter-skill",
+  "version": "1.1.0",
+  "description": "AI agent skill for writing non-repetitive, single-page DIN 5008 German cover letters (Anschreiben) with automatic resume link extraction and verified A4 PDF export.",
+  "keywords": [
+    "skills",
+    "skills.sh",
+    "ai-agents",
+    "agent-skill",
+    "antigravity",
+    "claude-code",
+    "cursor",
+    "cover-letter",
+    "anschreiben",
+    "germany",
+    "din-5008",
+    "resume",
+    "pdf"
+  ],
+  "author": {
+    "name": "Tash000",
+    "url": "https://github.com/Tash000"
+  },
+  "license": "MIT",
+  "type": "module",
+  "files": [
+    "SKILL.md",
+    "resources/",
+    "scripts/",
+    "README.md"
+  ],
+  "scripts": {
+    "postinstall": "node ./scripts/install.mjs"
+  },
+  "engines": {
+    "node": ">=16"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Tash000/german-cover-letter-skill.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Tash000/german-cover-letter-skill/issues"
+  },
+  "homepage": "https://github.com/Tash000/german-cover-letter-skill"
+}
